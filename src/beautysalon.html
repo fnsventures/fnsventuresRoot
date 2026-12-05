@@ -42,40 +42,67 @@
       name="twitter:image:alt"
       content="Founders of F &amp; S Ventures in a scenic outdoor setting"
     />
-<!-- @include partials/head-fonts.html -->
-
+<!-- @include partials/head.html -->
   </head>
   <body>
 <!-- @include partials/skip-link.html -->
-<!-- @include partials/header-sub.html -->
-
+<!-- @include partials/header.html home="index.html" base="index.html" nav="ventures" -->
 
     <main id="main">
-      <section class="hero">
-        <div class="hero-grid-bg" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb--2" aria-hidden="true"></div>
-        <div class="container hero-content reveal is-visible">
-          <span class="card-tag">Coming soon</span>
-          <p class="eyebrow">Wellness &amp; grooming</p>
-          <h1>Beauty Salon</h1>
-          <p class="lead">
-            We are crafting a modern, welcoming beauty salon experience with
-            premium grooming and wellness services.
-          </p>
-          <p class="lead">
-            Launch details will be announced shortly. Thank you for your
-            patience and support.
-          </p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="index.html#contact">Contact F &amp; S Ventures</a>
-            <a class="btn-ghost" href="index.html#future">View pipeline</a>
+      <section class="launch">
+<!-- @include partials/ambient.html -->
+        <div class="container launch-grid">
+          <div>
+          <ol class="breadcrumb reveal">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#ventures">Ventures</a></li>
+            <li><span aria-current="page">Beauty Salon</span></li>
+          </ol>
+          <div class="reveal" style="--d: 1"><span class="badge badge--soon">Phase 02 · Coming soon</span></div>
+          <h1 class="page-title" data-split>Beauty <span class="accent">Salon</span></h1>
+          <p class="lead reveal" style="--d: 3">We are crafting a modern, welcoming beauty salon experience with premium grooming and wellness services.</p>
+          <p class="lead reveal" style="--d: 4">Launch details will be announced shortly. Thank you for your patience and support.</p>
+          <form class="notify-form reveal" style="--d: 5" data-notify="Beauty Salon">
+            <label class="visually-hidden" for="notify-email">Email address</label>
+            <input id="notify-email" name="email" type="email" autocomplete="email" placeholder="Your email for launch updates" required />
+            <button class="btn btn--primary" type="submit" data-magnetic>Notify me</button>
+          </form>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <div class="launch-links reveal" style="--d: 6">
+            <a class="link-arrow" href="index.html#contact">Contact F &amp; S Ventures <span aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="index.html#future">View the roadmap →</a>
           </div>
+          </div>
+
+          <aside class="surface launch-card glow-border reveal reveal--scale" style="--d: 2" data-tilt="5" data-spotlight aria-label="Launch progress">
+            <div class="launch-card-head">
+              <span class="venture-emblem" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l2.4 6.9H22l-6 4.6 2.3 7L12 16.2 5.7 20.5 8 13.5 2 8.9h7.6z"/></svg></span>
+              <div><strong>Beauty Salon</strong><small>Wellness &amp; grooming · Phase 02</small></div>
+            </div>
+            <ol class="stages">
+              <li class="stage is-done">
+                <span class="stage-dot" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke-width:3"><path d="M5 12l5 5L20 7"/></svg></span>
+                <div><strong>Concept</strong><small>Service and experience design · complete</small></div>
+              </li>
+              <li class="stage is-active">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <div><strong>Development</strong><small>Space, team and partners · in progress</small></div>
+              </li>
+              <li class="stage">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <div><strong>Soft launch</strong><small>First appointments</small></div>
+              </li>
+              <li class="stage">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <div><strong>Grand opening</strong><small>Full service menu</small></div>
+              </li>
+            </ol>
+          </aside>
         </div>
       </section>
     </main>
 
-<!-- @include partials/footer-minimal.html -->
+<!-- @include partials/footer.html home="index.html" base="index.html" -->
 <!-- @include partials/scripts.html -->
-
   </body>
 </html>
