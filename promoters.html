@@ -42,11 +42,22 @@
       name="twitter:image:alt"
       content="Subhramonyu Das and Flora Priyadarsini, promoters of F &amp; S Ventures"
     />
+    <meta name="theme-color" content="#060a14" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          var t = localStorage.getItem("fns-theme");
+          if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="images/logo/fnsventures-logo.png" />
+    <link rel="preload" href="fonts/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
-
 
   </head>
   <body>
@@ -54,526 +65,343 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="logo" href="index.html" aria-label="FnS Ventures home">
-          <img
-            class="logo-img"
-            src="images/logo/fnsventures-logo.png"
-            alt="FnS Ventures"
-            width="1024"
-            height="1024"
-            decoding="async"
-          />
+        <a class="brand" href="index.html" aria-label="F &amp; S Ventures — home">
+          <span class="brand-mark">
+            <img src="images/logo/fnsventures-mark.jpg" alt="" width="240" height="151" decoding="async" />
+          </span>
+          <span class="brand-text" aria-hidden="true">
+            <strong>F&amp;S</strong>
+            <span>Ventures</span>
+          </span>
         </a>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="site-nav"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <nav class="nav-links" id="site-nav" aria-label="Primary">
-          <a href="index.html">Home</a>
-          <a href="index.html#about">About</a>
-          <a href="index.html#contact">Contact</a>
-        </nav>
-      </div>
-    </header>
 
+        <nav class="nav" id="site-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li class="nav-indicator" aria-hidden="true"></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#ventures">Ventures</a></li>
+            <li><a href="promoters.html" aria-current="page">Promoters</a></li>
+            <li><a href="core-values.html">Values</a></li>
+            <li><a href="long-term-vision.html">Vision</a></li>
+          </ul>
+          <div class="nav-footer">
+            <a class="btn btn--primary btn--block" href="index.html#contact">Start a conversation</a>
+            <p>official@fnsventures.in · +91 96689 13299</p>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">
+            <svg class="icon-stroke icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="icon-stroke icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <a class="btn btn--primary btn--sm header-cta" href="index.html#contact" data-magnetic>Get in touch</a>
+          <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <div class="scroll-progress" aria-hidden="true"></div>
+    </header>
 
 
     <main id="main">
       <section class="page-hero">
+        <div class="ambient" aria-hidden="true">
+          <div class="blob blob--1"></div>
+          <div class="blob blob--2"></div>
+          <div class="blob blob--3"></div>
+          <div class="grid-lines"></div>
+          <div class="grid-lines grid-lines--hot"></div>
+          <div class="fade-bottom"></div>
+        </div>
+
         <div class="container">
-          <div class="section-header reveal is-visible">
-            <p class="eyebrow">Leadership</p>
-            <h2>Promoters – F &amp; S Ventures</h2>
-            <p>
-              Subhramonyu Das and Flora Priyadarsini co-founded F &amp; S Ventures
-              as partners in business and in life, combining software engineering
-              expertise with a commitment to reliable, community-focused growth.
-            </p>
-          </div>
+          <ol class="breadcrumb reveal">
+            <li><a href="index.html">Home</a></li>
+            <li><span aria-current="page">Promoters</span></li>
+          </ol>
+          <span class="label reveal" style="--d: 1">Leadership</span>
+          <h1 class="page-title" data-split>Partners in business, <span class="accent">and in life</span>.</h1>
+          <p class="lead reveal" style="--d: 3">
+            Subhramonyu Das and Flora Priyadarsini co-founded F &amp; S Ventures,
+            combining software engineering expertise with a commitment to
+            reliable, community-focused growth.
+          </p>
         </div>
       </section>
 
-      <section class="section section-tight-top">
+      <section class="section section--tight-top">
         <div class="container">
-          <div class="founders-collage reveal" aria-label="Promoters photo collage">
-            <figure class="collage-item">
+          <div class="collage" aria-label="Promoters photo gallery — select a photo to enlarge">
+            <figure class="collage-item is-big reveal reveal--scale" style="--d: 0" data-full="images/about/founders-scenic.webp">
               <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    images/about/promoters-ladakh-thumb.avif 480w,
-                  images/about/promoters-ladakh.avif 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    images/about/promoters-ladakh-thumb.webp 480w,
-                  images/about/promoters-ladakh.webp 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <img
-                src="images/about/promoters-ladakh-thumb.jpg"
-                alt="Promoters in the Ladakh highlands"
-                width="768"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                  srcset="
-                    images/about/promoters-ladakh-thumb.jpg 480w,
-                  images/about/promoters-ladakh.jpg 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
+                <source type="image/avif" srcset="images/about/founders-scenic-thumb.avif 480w, images/about/founders-scenic.avif 994w" sizes="(max-width: 960px) 92vw, 620px" />
+                <source type="image/webp" srcset="images/about/founders-scenic-thumb.webp 480w, images/about/founders-scenic.webp 994w" sizes="(max-width: 960px) 92vw, 620px" />
+                <img src="images/about/founders-scenic-thumb.jpg" srcset="images/about/founders-scenic-thumb.jpg 480w, images/about/founders-scenic.jpg 994w" sizes="(max-width: 960px) 92vw, 620px" alt="Promoters overlooking a scenic valley" width="994" height="559" loading="eager" decoding="async" />
               </picture>
-              <figcaption>
-                <strong>Leading through challenge</strong>
-                <span>
-                  Navigating demanding conditions with preparation, discipline,
-                  and a shared commitment to the journey ahead.
-                </span>
-              </figcaption>
-            </figure>
-            <figure class="collage-item">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    images/about/promoters-hanoi-thumb.avif 480w,
-                  images/about/promoters-hanoi.avif 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    images/about/promoters-hanoi-thumb.webp 480w,
-                  images/about/promoters-hanoi.webp 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <img
-                src="images/about/promoters-hanoi-thumb.jpg"
-                alt="Promoters at Ho Chi Minh Mausoleum, Hanoi"
-                width="768"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                  srcset="
-                    images/about/promoters-hanoi-thumb.jpg 480w,
-                  images/about/promoters-hanoi.jpg 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-              </picture>
-              <figcaption>
-                <strong>Global perspective</strong>
-                <span>
-                  Engaging diverse markets and cultures with openness,
-                  curiosity, and strategic awareness.
-                </span>
-              </figcaption>
-            </figure>
-            <figure class="collage-item">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    images/about/promoters-rock-garden-thumb.avif 480w,
-                  images/about/promoters-rock-garden.avif 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    images/about/promoters-rock-garden-thumb.webp 480w,
-                  images/about/promoters-rock-garden.webp 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <img
-                src="images/about/promoters-rock-garden-thumb.jpg"
-                alt="Promoters at a rock garden"
-                width="768"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                  srcset="
-                    images/about/promoters-rock-garden-thumb.jpg 480w,
-                  images/about/promoters-rock-garden.jpg 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-              </picture>
-              <figcaption>
-                <strong>Strength in partnership</strong>
-                <span>
-                  Building on solid foundations—collaboration and mutual trust
-                  at the centre of every venture.
-                </span>
-              </figcaption>
-            </figure>
-            <figure class="collage-item">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    images/about/promoters-beach-thumb.avif 480w,
-                  images/about/promoters-beach.avif 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    images/about/promoters-beach-thumb.webp 480w,
-                  images/about/promoters-beach.webp 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <img
-                src="images/about/promoters-beach-thumb.jpg"
-                alt="Promoters at a coastal setting"
-                width="768"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                  srcset="
-                    images/about/promoters-beach-thumb.jpg 480w,
-                  images/about/promoters-beach.jpg 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-              </picture>
-              <figcaption>
-                <strong>Shared vision</strong>
-                <span>
-                  A partnership aligned on long-term goals, balance, and
-                  sustainable value creation.
-                </span>
-              </figcaption>
-            </figure>
-            <figure class="collage-item">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    images/about/founders-bamboo-thumb.avif 480w,
-                  images/about/founders-bamboo.avif 738w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    images/about/founders-bamboo-thumb.webp 480w,
-                  images/about/founders-bamboo.webp 738w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <img
-                src="images/about/founders-bamboo-thumb.jpg"
-                alt="Promoters in a bamboo grove"
-                width="738"
-                height="922"
-                loading="lazy"
-                decoding="async"
-                  srcset="
-                    images/about/founders-bamboo-thumb.jpg 480w,
-                  images/about/founders-bamboo.jpg 738w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-              </picture>
-              <figcaption>
-                <strong>Operational resilience</strong>
-                <span>
-                  Efficient systems and sustainable practices across energy,
-                  wellness, and responsible agriculture.
-                </span>
-              </figcaption>
-            </figure>
-            <figure class="collage-item">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    images/about/founders-scenic-thumb.avif 480w,
-                  images/about/founders-scenic.avif 994w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    images/about/founders-scenic-thumb.webp 480w,
-                  images/about/founders-scenic.webp 994w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <img
-                src="images/about/founders-scenic-thumb.jpg"
-                alt="Promoters overlooking a scenic valley"
-                width="994"
-                height="559"
-                loading="lazy"
-                decoding="async"
-                  srcset="
-                    images/about/founders-scenic-thumb.jpg 480w,
-                  images/about/founders-scenic.jpg 994w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-              </picture>
+              <span class="collage-zoom" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
               <figcaption>
                 <strong>Long-range strategy</strong>
-                <span>
-                  Measured expansion and scalable processes designed for
-                  lasting value—not short-term gains.
-                </span>
+                <span>Measured expansion and scalable processes designed for lasting value—not short-term gains.</span>
               </figcaption>
             </figure>
-            <figure class="collage-item">
+            <figure class="collage-item is-tall reveal reveal--scale" style="--d: 1" data-full="images/about/promoters-ladakh.webp">
               <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    images/about/promoters-colonial-thumb.avif 480w,
-                  images/about/promoters-colonial.avif 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    images/about/promoters-colonial-thumb.webp 480w,
-                  images/about/promoters-colonial.webp 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <img
-                src="images/about/promoters-colonial-thumb.jpg"
-                alt="Promoters at a heritage building"
-                width="768"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                  srcset="
-                    images/about/promoters-colonial-thumb.jpg 480w,
-                  images/about/promoters-colonial.jpg 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
+                <source type="image/avif" srcset="images/about/promoters-ladakh-thumb.avif 480w, images/about/promoters-ladakh.avif 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <source type="image/webp" srcset="images/about/promoters-ladakh-thumb.webp 480w, images/about/promoters-ladakh.webp 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <img src="images/about/promoters-ladakh-thumb.jpg" srcset="images/about/promoters-ladakh-thumb.jpg 480w, images/about/promoters-ladakh.jpg 768w" sizes="(max-width: 960px) 46vw, 300px" alt="Promoters in the Ladakh highlands" width="768" height="1024" loading="lazy" decoding="async" />
               </picture>
+              <span class="collage-zoom" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
               <figcaption>
-                <strong>Professional presence</strong>
-                <span>
-                  Representing F &amp; S Ventures with confidence, clarity,
-                  and consistency in every engagement.
-                </span>
+                <strong>Leading through challenge</strong>
+                <span>Navigating demanding conditions with preparation, discipline, and a shared commitment to the journey ahead.</span>
               </figcaption>
             </figure>
-            <figure class="collage-item">
+            <figure class="collage-item reveal reveal--scale" style="--d: 2" data-full="images/about/promoters-hanoi.webp">
               <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    images/about/founders-tea-garden-thumb.avif 480w,
-                  images/about/founders-tea-garden.avif 590w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    images/about/founders-tea-garden-thumb.webp 480w,
-                  images/about/founders-tea-garden.webp 590w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <img
-                src="images/about/founders-tea-garden-thumb.jpg"
-                alt="Promoters in a tea plantation"
-                width="590"
-                height="738"
-                loading="lazy"
-                decoding="async"
-                  srcset="
-                    images/about/founders-tea-garden-thumb.jpg 480w,
-                  images/about/founders-tea-garden.jpg 590w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
+                <source type="image/avif" srcset="images/about/promoters-hanoi-thumb.avif 480w, images/about/promoters-hanoi.avif 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <source type="image/webp" srcset="images/about/promoters-hanoi-thumb.webp 480w, images/about/promoters-hanoi.webp 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <img src="images/about/promoters-hanoi-thumb.jpg" srcset="images/about/promoters-hanoi-thumb.jpg 480w, images/about/promoters-hanoi.jpg 768w" sizes="(max-width: 960px) 46vw, 300px" alt="Promoters at Ho Chi Minh Mausoleum, Hanoi" width="768" height="1024" loading="lazy" decoding="async" />
               </picture>
+              <span class="collage-zoom" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
               <figcaption>
-                <strong>Community-rooted business</strong>
-                <span>
-                  Local enterprise built on trust, consistent service, and
-                  long-term commercial relationships.
-                </span>
+                <strong>Global perspective</strong>
+                <span>Engaging diverse markets and cultures with openness, curiosity, and strategic awareness.</span>
               </figcaption>
             </figure>
-            <figure class="collage-item">
+            <figure class="collage-item reveal reveal--scale" style="--d: 3" data-full="images/about/promoters-rock-garden.webp">
               <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    images/about/promoters-elephant-thumb.avif 480w,
-                  images/about/promoters-elephant.avif 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    images/about/promoters-elephant-thumb.webp 480w,
-                  images/about/promoters-elephant.webp 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <img
-                src="images/about/promoters-elephant-thumb.jpg"
-                alt="Promoters at an ethical wildlife experience"
-                width="768"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                  srcset="
-                    images/about/promoters-elephant-thumb.jpg 480w,
-                  images/about/promoters-elephant.jpg 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
+                <source type="image/avif" srcset="images/about/promoters-rock-garden-thumb.avif 480w, images/about/promoters-rock-garden.avif 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <source type="image/webp" srcset="images/about/promoters-rock-garden-thumb.webp 480w, images/about/promoters-rock-garden.webp 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <img src="images/about/promoters-rock-garden-thumb.jpg" srcset="images/about/promoters-rock-garden-thumb.jpg 480w, images/about/promoters-rock-garden.jpg 768w" sizes="(max-width: 960px) 46vw, 300px" alt="Promoters at a rock garden" width="768" height="1024" loading="lazy" decoding="async" />
               </picture>
+              <span class="collage-zoom" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              <figcaption>
+                <strong>Strength in partnership</strong>
+                <span>Building on solid foundations—collaboration and mutual trust at the centre of every venture.</span>
+              </figcaption>
+            </figure>
+            <figure class="collage-item is-tall reveal reveal--scale" style="--d: 0" data-full="images/about/promoters-elephant.webp">
+              <picture>
+                <source type="image/avif" srcset="images/about/promoters-elephant-thumb.avif 480w, images/about/promoters-elephant.avif 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <source type="image/webp" srcset="images/about/promoters-elephant-thumb.webp 480w, images/about/promoters-elephant.webp 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <img src="images/about/promoters-elephant-thumb.jpg" srcset="images/about/promoters-elephant-thumb.jpg 480w, images/about/promoters-elephant.jpg 768w" sizes="(max-width: 960px) 46vw, 300px" alt="Promoters at an ethical wildlife experience" width="768" height="1024" loading="lazy" decoding="async" />
+              </picture>
+              <span class="collage-zoom" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
               <figcaption>
                 <strong>Ethical engagement</strong>
-                <span>
-                  Respect for people, nature, and responsible practices in
-                  every business we pursue.
-                </span>
+                <span>Respect for people, nature, and responsible practices in every business we pursue.</span>
               </figcaption>
             </figure>
-            <figure class="collage-item">
+            <figure class="collage-item is-tall reveal reveal--scale" style="--d: 1" data-full="images/about/promoters-kathakali.webp">
               <picture>
-                <source
-                  type="image/avif"
-                  srcset="
-                    images/about/promoters-kathakali-thumb.avif 480w,
-                  images/about/promoters-kathakali.avif 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <source
-                  type="image/webp"
-                  srcset="
-                    images/about/promoters-kathakali-thumb.webp 480w,
-                  images/about/promoters-kathakali.webp 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
-                <img
-                src="images/about/promoters-kathakali-thumb.jpg"
-                alt="Promoters at Yodha Cultural Village, Thekkady"
-                width="768"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                  srcset="
-                    images/about/promoters-kathakali-thumb.jpg 480w,
-                  images/about/promoters-kathakali.jpg 768w
-                  "
-                  sizes="(max-width: 400px) 92vw, (max-width: 900px) 30vw, 200px"
-                />
+                <source type="image/avif" srcset="images/about/promoters-kathakali-thumb.avif 480w, images/about/promoters-kathakali.avif 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <source type="image/webp" srcset="images/about/promoters-kathakali-thumb.webp 480w, images/about/promoters-kathakali.webp 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <img src="images/about/promoters-kathakali-thumb.jpg" srcset="images/about/promoters-kathakali-thumb.jpg 480w, images/about/promoters-kathakali.jpg 768w" sizes="(max-width: 960px) 46vw, 300px" alt="Promoters at Yodha Cultural Village, Thekkady" width="768" height="1024" loading="lazy" decoding="async" />
               </picture>
+              <span class="collage-zoom" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
               <figcaption>
                 <strong>Cultural integrity</strong>
-                <span>
-                  Honouring regional heritage while building ventures with
-                  local relevance and lasting impact.
-                </span>
+                <span>Honouring regional heritage while building ventures with local relevance and lasting impact.</span>
               </figcaption>
             </figure>
+            <figure class="collage-item reveal reveal--scale" style="--d: 2" data-full="images/about/promoters-beach.webp">
+              <picture>
+                <source type="image/avif" srcset="images/about/promoters-beach-thumb.avif 480w, images/about/promoters-beach.avif 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <source type="image/webp" srcset="images/about/promoters-beach-thumb.webp 480w, images/about/promoters-beach.webp 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <img src="images/about/promoters-beach-thumb.jpg" srcset="images/about/promoters-beach-thumb.jpg 480w, images/about/promoters-beach.jpg 768w" sizes="(max-width: 960px) 46vw, 300px" alt="Promoters at a coastal setting" width="768" height="1024" loading="lazy" decoding="async" />
+              </picture>
+              <span class="collage-zoom" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              <figcaption>
+                <strong>Shared vision</strong>
+                <span>A partnership aligned on long-term goals, balance, and sustainable value creation.</span>
+              </figcaption>
+            </figure>
+            <figure class="collage-item reveal reveal--scale" style="--d: 3" data-full="images/about/founders-bamboo.webp">
+              <picture>
+                <source type="image/avif" srcset="images/about/founders-bamboo-thumb.avif 480w, images/about/founders-bamboo.avif 738w" sizes="(max-width: 960px) 46vw, 300px" />
+                <source type="image/webp" srcset="images/about/founders-bamboo-thumb.webp 480w, images/about/founders-bamboo.webp 738w" sizes="(max-width: 960px) 46vw, 300px" />
+                <img src="images/about/founders-bamboo-thumb.jpg" srcset="images/about/founders-bamboo-thumb.jpg 480w, images/about/founders-bamboo.jpg 738w" sizes="(max-width: 960px) 46vw, 300px" alt="Promoters in a bamboo grove" width="738" height="922" loading="lazy" decoding="async" />
+              </picture>
+              <span class="collage-zoom" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              <figcaption>
+                <strong>Operational resilience</strong>
+                <span>Efficient systems and sustainable practices across energy, wellness, and responsible agriculture.</span>
+              </figcaption>
+            </figure>
+            <figure class="collage-item reveal reveal--scale" style="--d: 0" data-full="images/about/promoters-colonial.webp">
+              <picture>
+                <source type="image/avif" srcset="images/about/promoters-colonial-thumb.avif 480w, images/about/promoters-colonial.avif 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <source type="image/webp" srcset="images/about/promoters-colonial-thumb.webp 480w, images/about/promoters-colonial.webp 768w" sizes="(max-width: 960px) 46vw, 300px" />
+                <img src="images/about/promoters-colonial-thumb.jpg" srcset="images/about/promoters-colonial-thumb.jpg 480w, images/about/promoters-colonial.jpg 768w" sizes="(max-width: 960px) 46vw, 300px" alt="Promoters at a heritage building" width="768" height="1024" loading="lazy" decoding="async" />
+              </picture>
+              <span class="collage-zoom" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              <figcaption>
+                <strong>Professional presence</strong>
+                <span>Representing F &amp; S Ventures with confidence, clarity, and consistency in every engagement.</span>
+              </figcaption>
+            </figure>
+            <figure class="collage-item reveal reveal--scale" style="--d: 1" data-full="images/about/founders-tea-garden.webp">
+              <picture>
+                <source type="image/avif" srcset="images/about/founders-tea-garden-thumb.avif 480w, images/about/founders-tea-garden.avif 590w" sizes="(max-width: 960px) 46vw, 300px" />
+                <source type="image/webp" srcset="images/about/founders-tea-garden-thumb.webp 480w, images/about/founders-tea-garden.webp 590w" sizes="(max-width: 960px) 46vw, 300px" />
+                <img src="images/about/founders-tea-garden-thumb.jpg" srcset="images/about/founders-tea-garden-thumb.jpg 480w, images/about/founders-tea-garden.jpg 590w" sizes="(max-width: 960px) 46vw, 300px" alt="Promoters in a tea plantation" width="590" height="738" loading="lazy" decoding="async" />
+              </picture>
+              <span class="collage-zoom" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              <figcaption>
+                <strong>Community-rooted business</strong>
+                <span>Local enterprise built on trust, consistent service, and long-term commercial relationships.</span>
+              </figcaption>
+            </figure>
+
           </div>
 
-          <div class="promoters-profiles">
-            <article class="promoter-profile reveal reveal-delay-1">
-              <p class="promoter-profile-label">Promoter</p>
-              <h3>Subhramonyu Das</h3>
-              <p class="promoter-profile-title">
-                Co-Founder &amp; Promoter · Software Engineer
-              </p>
+          <div class="section-head reveal">
+            <span class="label">The promoters</span>
+            <h2>Two engineers, <span class="accent">one vision</span>.</h2>
+          </div>
+
+          <div class="profiles">
+            <article class="surface profile reveal" style="--d: 1" data-spotlight>
+              <div class="profile-head">
+                <span class="profile-avatar" aria-hidden="true">SD</span>
+                <div>
+                  <h3>Subhramonyu Das</h3>
+                  <p class="profile-title">Co-Founder &amp; Promoter · Software Engineer</p>
+                </div>
+              </div>
               <p>
                 Subhramonyu Das is a software engineer with strong experience in
-                building scalable, reliable, and technology-driven solutions.
-                With a deep understanding of systems, process optimization, and
+                building scalable, reliable and technology-driven solutions.
+                With a deep understanding of systems, process optimization and
                 digital transformation, he brings a structured and
                 forward-thinking approach to F &amp; S Ventures. His focus lies in
-                leveraging technology to build efficient, transparent, and
+                leveraging technology to build efficient, transparent and
                 future-ready businesses.
               </p>
+              <ul class="tag-list" aria-label="Focus areas">
+                <li>Systems thinking</li>
+                <li>Process optimization</li>
+                <li>Digital transformation</li>
+              </ul>
             </article>
-            <article class="promoter-profile reveal reveal-delay-2">
-              <p class="promoter-profile-label">Promoter</p>
-              <h3>Flora Priyadarsini</h3>
-              <p class="promoter-profile-title">
-                Co-Founder &amp; Promoter · Software Engineer
-              </p>
+            <article class="surface profile reveal" style="--d: 2" data-spotlight>
+              <div class="profile-head">
+                <span class="profile-avatar" aria-hidden="true">FP</span>
+                <div>
+                  <h3>Flora Priyadarsini</h3>
+                  <p class="profile-title">Co-Founder &amp; Promoter · Software Engineer</p>
+                </div>
+              </div>
               <p>
                 Flora Priyadarsini is a software engineer with expertise in
-                problem-solving, system design, and operational efficiency. She
+                problem-solving, system design and operational efficiency. She
                 plays a key role in shaping the strategic and operational
                 foundation of F &amp; S Ventures. With a strong eye for detail and
                 quality, she ensures that the group’s businesses are built on
                 sustainable practices and long-term value creation.
               </p>
+              <ul class="tag-list" aria-label="Focus areas">
+                <li>System design</li>
+                <li>Operational efficiency</li>
+                <li>Quality &amp; detail</li>
+              </ul>
             </article>
           </div>
 
-          <div class="promoter-vision card reveal">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></span>
-            <h3>Promoter Vision</h3>
-            <p>
-              Together, the promoters of F &amp; S Ventures combine technical
-              expertise with business discipline to create ventures that are
-              ethical, scalable, and aligned with future growth opportunities.
-              Their shared vision is to build dependable businesses that balance
-              innovation, stability, and sustainable expansion.
+          <figure class="surface quote-band reveal reveal--scale">
+            <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg></span>
+            <blockquote>
+              <p>Dependable businesses that balance innovation, stability and sustainable expansion.</p>
+            </blockquote>
+            <figcaption>Promoter vision</figcaption>
+            <p class="lead">
+              Together, the promoters combine technical expertise with business
+              discipline to create ventures that are ethical, scalable and
+              aligned with future growth opportunities.
             </p>
-          </div>
+          </figure>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <div>
-          <p class="footer-brand">F &amp; S Ventures</p>
-          <p>&copy; 2026 F &amp; S Ventures. All rights reserved.</p>
-        </div>
-        <div class="social-links">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-          </a>
-          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          </a>
+    <dialog class="lightbox" aria-label="Photo viewer">
+      <span class="lb-count" aria-live="polite"></span>
+      <figure class="lightbox-figure">
+        <img src="" alt="" />
+        <figcaption><strong></strong><span></span></figcaption>
+      </figure>
+      <button class="lb-btn lb-prev" type="button" aria-label="Previous photo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="lb-btn lb-next" type="button" aria-label="Next photo"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      <button class="lb-btn lb-close" type="button" aria-label="Close viewer"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-about">
+            <a class="brand" href="index.html" aria-label="F &amp; S Ventures — home">
+              <span class="brand-mark">
+                <img src="images/logo/fnsventures-mark.jpg" alt="" width="240" height="151" loading="lazy" decoding="async" />
+              </span>
+              <span class="brand-text" aria-hidden="true">
+                <strong>F&amp;S</strong>
+                <span>Ventures</span>
+              </span>
+            </a>
+            <p>
+              A partnership firm building trusted, community-first businesses
+              across energy retail, wellness and sustainable agriculture.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h2>Company</h2>
+            <ul>
+              <li><a href="index.html#about">About us</a></li>
+              <li><a href="promoters.html">Promoters</a></li>
+              <li><a href="core-values.html">Core values</a></li>
+              <li><a href="long-term-vision.html">Long-term vision</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Ventures</h2>
+            <ul>
+              <li><a href="https://bishnupriyafuels.fnsventures.in" target="_blank" rel="noopener noreferrer">Bishnupriya Fuels ↗</a></li>
+              <li><a href="beautysalon.html">Beauty Salon</a></li>
+              <li><a href="efarm-chicken.html">eFarm</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Contact</h2>
+            <ul>
+              <li><a href="mailto:official@fnsventures.in">official@fnsventures.in</a></li>
+              <li><a href="https://wa.me/919668913299" target="_blank" rel="noopener noreferrer">+91 96689 13299</a></li>
+              <li><a href="index.html#contact">Send an enquiry</a></li>
+            </ul>
+          </div>
         </div>
 
+        <p class="footer-wordmark" aria-hidden="true">F&amp;S Ventures</p>
+
+        <div class="footer-bottom">
+          <p>&copy; <span data-year>2026</span> F &amp; S Ventures. All rights reserved.</p>
+          <nav aria-label="Legal">
+            <a href="privacy.html">Privacy</a>
+            <a href="index.html#contact">Contact</a>
+          </nav>
+        </div>
       </div>
     </footer>
+
+    <button class="icon-btn back-to-top" type="button" aria-label="Back to top">
+      <svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
 
     <script src="js/main.js" defer></script>
 

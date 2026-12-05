@@ -42,61 +42,83 @@
       name="twitter:image:alt"
       content="Founders of F &amp; S Ventures in a scenic outdoor setting"
     />
-<!-- @include partials/head-fonts.html -->
-
+<!-- @include partials/head.html -->
   </head>
   <body>
 <!-- @include partials/skip-link.html -->
-<!-- @include partials/header-sub.html -->
-
+<!-- @include partials/header.html home="index.html" base="index.html" nav="vision" -->
 
     <main id="main">
       <section class="page-hero">
+<!-- @include partials/ambient.html -->
         <div class="container">
-          <div class="section-header reveal is-visible">
-            <span class="section-label">Horizon</span>
-            <h2>Long-Term Vision</h2>
-            <p>
-              Our vision is to build a portfolio of resilient, community-focused
-              businesses that scale responsibly and create lasting value.
-            </p>
-          </div>
+          <ol class="breadcrumb reveal">
+            <li><a href="index.html">Home</a></li>
+            <li><span aria-current="page">Long-Term Vision</span></li>
+          </ol>
+          <span class="label reveal" style="--d: 1">Horizon</span>
+          <h1 class="page-title" data-split>Growing with <span class="accent">purpose</span>, not haste.</h1>
+          <p class="lead reveal" style="--d: 3">
+            Our vision is to build a portfolio of resilient, community-focused
+            businesses that scale responsibly and create lasting value.
+          </p>
         </div>
       </section>
 
-      <section class="section section-tight-top">
+      <section class="section section--tight-top">
         <div class="container">
-          <div class="grid two">
-            <div class="card reveal reveal-delay-1">
-              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
-              <h3>Community Impact</h3>
+          <div class="values-grid">
+            <article class="surface value-card reveal" style="--d: 1" data-spotlight>
+              <div class="tile-top">
+                <span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+                <span class="value-num" aria-hidden="true">01</span>
+              </div>
+              <h2 class="h3-like">Community Impact</h2>
               <p>
                 We invest in ventures that serve local needs, generate
-                livelihoods, and strengthen trust with customers.
+                livelihoods and strengthen trust with customers.
               </p>
-            </div>
-            <div class="card reveal reveal-delay-2">
-              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></span>
-              <h3>Sustainable Expansion</h3>
+            </article>
+            <article class="surface value-card reveal" style="--d: 2" data-spotlight>
+              <div class="tile-top">
+                <span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg></span>
+                <span class="value-num" aria-hidden="true">02</span>
+              </div>
+              <h2 class="h3-like">Sustainable Expansion</h2>
               <p>
                 We grow steadily and ethically, balancing innovation with
                 stability to ensure long-term success.
               </p>
-            </div>
+            </article>
           </div>
-          <div class="card reveal mt-section">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span>
-            <h3>Guiding Principle</h3>
-            <p>
+
+          <figure class="surface quote-band reveal reveal--scale">
+            <span class="card-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span>
+            <blockquote>
+              <p>Disciplined execution, future-ready thinking.</p>
+            </blockquote>
+            <figcaption>Our guiding principle</figcaption>
+            <p class="lead">
               We combine disciplined execution with future-ready thinking to
               build dependable enterprises that stand the test of time.
             </p>
+          </figure>
+
+          <div class="next-links">
+            <a class="surface tile tile--link reveal" style="--d: 1" href="index.html#future" data-spotlight>
+              <div class="tile-top"><span class="label">Roadmap</span><span class="tile-arrow" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+              <div><h2 class="h3-like">See our pipeline</h2><p>Energy, wellness and agriculture — phase by phase.</p></div>
+            </a>
+            <a class="surface tile tile--link reveal" style="--d: 2" href="core-values.html" data-spotlight>
+              <div class="tile-top"><span class="label">Principles</span><span class="tile-arrow" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+              <div><h2 class="h3-like">Core Values</h2><p>What guides every decision we make.</p></div>
+            </a>
           </div>
         </div>
       </section>
     </main>
 
-<!-- @include partials/footer-full.html -->
+<!-- @include partials/footer.html home="index.html" base="index.html" -->
 <!-- @include partials/scripts.html -->
   </body>
 </html>

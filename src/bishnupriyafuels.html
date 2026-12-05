@@ -42,40 +42,67 @@
       name="twitter:image:alt"
       content="Founders of F &amp; S Ventures in a scenic outdoor setting"
     />
-<!-- @include partials/head-fonts.html -->
-
+<!-- @include partials/head.html -->
   </head>
   <body>
 <!-- @include partials/skip-link.html -->
-<!-- @include partials/header-sub.html -->
-
+<!-- @include partials/header.html home="index.html" base="index.html" nav="ventures" -->
 
     <main id="main">
-      <section class="hero">
-        <div class="hero-grid-bg" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb--1" aria-hidden="true"></div>
-        <div class="container hero-content reveal is-visible">
-          <span class="card-tag">Launching shortly</span>
-          <p class="eyebrow">Energy retail</p>
-          <h1>Bishnupriya Fuels</h1>
-          <p class="lead">
-            Our first petrol pump is preparing to open with a focus on reliable
-            fuel, friendly service, and a safe customer experience.
-          </p>
-          <p class="lead">
-            Stay tuned for the official launch date. We look forward to serving
-            you soon.
-          </p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="index.html#contact">Contact F &amp; S Ventures</a>
-            <a class="btn-ghost" href="index.html">Back to home</a>
+      <section class="launch">
+<!-- @include partials/ambient.html -->
+        <div class="container launch-grid">
+          <div>
+          <ol class="breadcrumb reveal">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#ventures">Ventures</a></li>
+            <li><span aria-current="page">Bishnupriya Fuels</span></li>
+          </ol>
+          <div class="reveal" style="--d: 1"><span class="badge badge--live"><span class="pulse-dot" aria-hidden="true"></span>Phase 01 · Energy retail</span></div>
+          <h1 class="page-title" data-split>Bishnupriya <span class="accent">Fuels</span></h1>
+          <p class="lead reveal" style="--d: 3">Our first petrol pump, focused on reliable fuel, friendly service and a safe customer experience.</p>
+          <p class="lead reveal" style="--d: 4">Stay tuned for official updates. We look forward to serving you.</p>
+          <form class="notify-form reveal" style="--d: 5" data-notify="Bishnupriya Fuels">
+            <label class="visually-hidden" for="notify-email">Email address</label>
+            <input id="notify-email" name="email" type="email" autocomplete="email" placeholder="Your email for launch updates" required />
+            <button class="btn btn--primary" type="submit" data-magnetic>Notify me</button>
+          </form>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <div class="launch-links reveal" style="--d: 6">
+            <a class="link-arrow" href="index.html#contact">Contact F &amp; S Ventures <span aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="https://bishnupriyafuels.fnsventures.in" target="_blank" rel="noopener noreferrer">Visit venture site ↗</a>
           </div>
+          </div>
+
+          <aside class="surface launch-card glow-border reveal reveal--scale" style="--d: 2" data-tilt="5" data-spotlight aria-label="Launch progress">
+            <div class="launch-card-head">
+              <span class="venture-emblem" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33a2.5 2.5 0 0 0 2.5 2.5c.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5a2.5 2.5 0 0 0 5 0V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5z"/></svg></span>
+              <div><strong>Bishnupriya Fuels</strong><small>Energy retail · Phase 01</small></div>
+            </div>
+            <ol class="stages">
+              <li class="stage is-done">
+                <span class="stage-dot" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke-width:3"><path d="M5 12l5 5L20 7"/></svg></span>
+                <div><strong>Concept &amp; planning</strong><small>Site and demand assessment · complete</small></div>
+              </li>
+              <li class="stage is-done">
+                <span class="stage-dot" aria-hidden="true"><svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke-width:3"><path d="M5 12l5 5L20 7"/></svg></span>
+                <div><strong>Approvals</strong><small>Licensing and compliance · complete</small></div>
+              </li>
+              <li class="stage is-active">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <div><strong>Launch</strong><small>Opening to customers · in progress</small></div>
+              </li>
+              <li class="stage">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <div><strong>Serving the community</strong><small>Reliable, everyday service</small></div>
+              </li>
+            </ol>
+          </aside>
         </div>
       </section>
     </main>
 
-<!-- @include partials/footer-minimal.html -->
+<!-- @include partials/footer.html home="index.html" base="index.html" -->
 <!-- @include partials/scripts.html -->
-
   </body>
 </html>

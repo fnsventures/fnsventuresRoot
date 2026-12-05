@@ -2,26 +2,48 @@
 /**
  * Assembles HTML pages from src/*.html and partials/*.html.
  * Usage: node scripts/build-html.js
+ *
+ * Include syntax:
+ *   <!-- @include partials/header.html -->
+ *   <!-- @include partials/header.html base="index.html" nav="values" -->
+ *
+ * Inside a partial:
+ *   {{base}}        → replaced by the value of the `base` attribute ("" if absent)
+ *   {{nav:values}}  → ` aria-current="page"` when nav="values", otherwise ""
  */
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const SRC = path.join(ROOT, "src");
-const INCLUDE_RE = /<!--\s*@include\s+([^\s]+)\s*-->/g;
+const INCLUDE_RE = /<!--\s*@include\s+([^\s]+)((?:\s+[\w-]+="[^"]*")*)\s*-->/g;
+const ATTR_RE = /([\w-]+)="([^"]*)"/g;
 const MAX_DEPTH = 12;
 
-function resolveIncludes(content, depth = 0) {
+function parseAttrs(str = "") {
+  const attrs = {};
+  for (const [, key, value] of str.matchAll(ATTR_RE)) attrs[key] = value;
+  return attrs;
+}
+
+function applyVars(content, vars) {
+  return content
+    .replace(/\{\{nav:([\w-]+)\}\}/g, (_, key) => (vars.nav === key ? ' aria-current="page"' : ""))
+    .replace(/\{\{([\w-]+)\}\}/g, (_, key) => vars[key] ?? "");
+}
+
+function resolveIncludes(content, depth = 0, inherited = {}) {
   if (depth > MAX_DEPTH) {
     throw new Error("Include depth exceeded (possible circular include)");
   }
-  return content.replace(INCLUDE_RE, (_, relPath) => {
+  return content.replace(INCLUDE_RE, (_, relPath, attrStr) => {
     const fullPath = path.join(ROOT, relPath);
     if (!fs.existsSync(fullPath)) {
       throw new Error(`Partial not found: ${relPath}`);
     }
+    const vars = { ...inherited, ...parseAttrs(attrStr) };
     const partial = fs.readFileSync(fullPath, "utf8");
-    return resolveIncludes(partial, depth + 1);
+    return applyVars(resolveIncludes(partial, depth + 1, vars), vars);
   });
 }
 

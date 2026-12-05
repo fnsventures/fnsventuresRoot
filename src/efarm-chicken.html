@@ -36,39 +36,67 @@
       content="https://fnsventures.in/images/about/founders-scenic.jpg"
     />
     <meta name="twitter:image:alt" content="eFarm sustainable poultry — F &amp; S Ventures" />
-<!-- @include partials/head-fonts.html -->
-
+<!-- @include partials/head.html -->
   </head>
   <body>
 <!-- @include partials/skip-link.html -->
-<!-- @include partials/header-sub.html -->
-
+<!-- @include partials/header.html home="index.html" base="index.html" nav="ventures" -->
 
     <main id="main">
-      <section class="hero">
-        <div class="hero-grid-bg" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb--1" aria-hidden="true"></div>
-        <div class="container hero-content reveal is-visible">
-          <span class="card-tag">Coming soon</span>
-          <p class="eyebrow">Sustainable agriculture</p>
-          <h1>eFarm</h1>
-          <p class="lead">
-            We are building a responsible poultry farming initiative focused on
-            quality, transparency, and consistent local supply.
-          </p>
-          <p class="lead">
-            Launch details will be shared soon. We appreciate your interest.
-          </p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="index.html#contact">Contact F &amp; S Ventures</a>
-            <a class="btn-ghost" href="index.html#future">View pipeline</a>
+      <section class="launch">
+<!-- @include partials/ambient.html -->
+        <div class="container launch-grid">
+          <div>
+          <ol class="breadcrumb reveal">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#ventures">Ventures</a></li>
+            <li><span aria-current="page">eFarm</span></li>
+          </ol>
+          <div class="reveal" style="--d: 1"><span class="badge badge--soon">Phase 03 · Planned</span></div>
+          <h1 class="page-title" data-split><span class="accent">e</span>Farm</h1>
+          <p class="lead reveal" style="--d: 3">We are building a responsible poultry farming initiative focused on quality, transparency and consistent local supply.</p>
+          <p class="lead reveal" style="--d: 4">Launch details will be shared soon. We appreciate your interest.</p>
+          <form class="notify-form reveal" style="--d: 5" data-notify="eFarm">
+            <label class="visually-hidden" for="notify-email">Email address</label>
+            <input id="notify-email" name="email" type="email" autocomplete="email" placeholder="Your email for launch updates" required />
+            <button class="btn btn--primary" type="submit" data-magnetic>Notify me</button>
+          </form>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <div class="launch-links reveal" style="--d: 6">
+            <a class="link-arrow" href="index.html#contact">Contact F &amp; S Ventures <span aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="index.html#future">View the roadmap →</a>
           </div>
+          </div>
+
+          <aside class="surface launch-card glow-border reveal reveal--scale" style="--d: 2" data-tilt="5" data-spotlight aria-label="Launch progress">
+            <div class="launch-card-head">
+              <span class="venture-emblem" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.25s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg></span>
+              <div><strong>eFarm</strong><small>Sustainable agriculture · Phase 03</small></div>
+            </div>
+            <ol class="stages">
+              <li class="stage is-active">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <div><strong>Research &amp; planning</strong><small>Sustainable practices and sourcing · in progress</small></div>
+              </li>
+              <li class="stage">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <div><strong>Farm setup</strong><small>Infrastructure and welfare standards</small></div>
+              </li>
+              <li class="stage">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <div><strong>Pilot operations</strong><small>Quality-focused first batches</small></div>
+              </li>
+              <li class="stage">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <div><strong>Local supply</strong><small>Reliable, scalable delivery</small></div>
+              </li>
+            </ol>
+          </aside>
         </div>
       </section>
     </main>
 
-<!-- @include partials/footer-minimal.html -->
+<!-- @include partials/footer.html home="index.html" base="index.html" -->
 <!-- @include partials/scripts.html -->
-
   </body>
 </html>
